@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1 id="heading">Sorting Visualizer</h1>
+
+    <div class="container">
+      <!-- BUTTON CARD -->
+
+      <div class="controls">
+        <button id="generateBtn" onclick="generateArray()">Generate</button>
+
+        <!-- DropDown -->
+        <select id="algorithmSelect" style="display: none">
+          <option value="" disabled selected>Choose Sorting</option>
+
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+          <option value="heap">Heap Sort</option>
+          <option value="shell">Shell Sort</option>
+          <option value="counting">Counting Sort</option>
+          <option value="radix">Radix Sort</option>
+          <option value="bucket">Bucket Sort</option>
+        </select>
+
+        <button id="sortBtn" onclick="startSort()" style="display: none">
+          Start Sorting
+        </button>
+
+        <button id="pauseBtn" onclick="pauseSort()" style="display: none">
+          Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeSort()" style="display: none">
+          Resume
+        </button>
+
+        <button id="restartBtn" onclick="restart()" style="display: none">
+          Restart
+        </button>
+      </div>
+
+      <!-- Color meaning of Bars -->
+
+      <div id="legend">
+        <span class="legend-item">
+          <span class="box blue"></span> Unsorted
+        </span>
+
+        <span class="legend-item">
+          <span class="box red"></span> Comparing
+        </span>
+
+        <span class="legend-item">
+          <span class="box green"></span> Sorted
+        </span>
+      </div>
+
+      <!-- SLIDER CARD -->
+
+      <div class="card">
+        Array Size
+        <input type="range" id="sizeSlider" min="10" max="100" value="30" />
+
+        Speed
+        <input
+          type="range"
+          id="speedSlider"
+          min="1"
+          max="100"
+          value="50"
+          style="display: none"
+        />
+      </div>
+
+      <!-- BARS -->
+
+      <div id="array"></div>
+
+      <!-- ALGORITHM INFO -->
+
+      <div id="algoInfo" class="card" style="display: none">
+        <h2 id="algoTitle">Bubble Sort</h2>
+
+        <p id="algoDefinition"></p>
+
+        <p><b>Time Complexity:</b></p>
+        <ul>
+          <li><b>Best Case:</b> <span id="bestCase"></span></li>
+          <li><b>Average Case:</b> <span id="avgCase"></span></li>
+          <li><b>Worst Case:</b> <span id="worstCase"></span></li>
+        </ul>
+
+        <p><b>Space Complexity :</b> <span id="spaceCase"></span></p>
+
+        <p><b>Stable :</b> <span id="stable"></span></p>
+        <p><b>In-place :</b> <span id="inPlace"></span></p>
+
+        <p id="comparisons">Comparisons : 0</p>
+        <p id="swaps">Swaps : 0</p>
+        <p id="access">Array Access : 0</p>
+      </div>
+    </div>
+
+    <button id="darkBtn" onclick="toggleDarkMode()">🌙</button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
