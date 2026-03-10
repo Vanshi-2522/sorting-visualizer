@@ -470,9 +470,16 @@ async function partition(bars, low, high) {
     bars[high].style.background = "#3b82f6";
   }
 
-  let temp = bars[i + 1].style.height;
-  bars[i + 1].style.height = bars[high].style.height;
-  bars[high].style.height = temp;
+ // final pivot swap
+let temp = bars[i + 1].style.height;
+bars[i + 1].style.height = bars[high].style.height;
+bars[high].style.height = temp;
+
+let t = bars[i + 1].children[0].innerText;
+bars[i + 1].children[0].innerText = bars[high].children[0].innerText;
+bars[high].children[0].innerText = t;
+
+
 
   return i + 1;
 }
